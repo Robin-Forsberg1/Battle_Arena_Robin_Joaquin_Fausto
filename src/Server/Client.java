@@ -19,7 +19,8 @@ public class Client {
                                 socket.getInputStream(),
                                 StandardCharsets.UTF_8));
                 PrintWriter output = new PrintWriter(socket.getOutputStream(), true)) {
-            output.println("SAVE\n"+result);
+            output.println("SAVE");
+            output.println(result);
             String response = input.readLine();
             if ("OK".equals(response)) System.out.println("Match successfully saved!");
             else System.out.println("Could not save match: " + response);
