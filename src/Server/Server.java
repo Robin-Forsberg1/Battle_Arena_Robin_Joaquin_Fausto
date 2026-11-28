@@ -12,6 +12,7 @@ public class Server implements Runnable {
 
     @Override
     public void run() {
+
         // Starts the server and handles incoming client connections
         try (ServerSocket serverSocket = new ServerSocket(PORT)) {
 
@@ -20,16 +21,14 @@ public class Server implements Runnable {
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 Thread clientThread = new Thread(
-                        () -> handleClient(clientSocket)
-                );
-
+                        () -> handleClient(clientSocket));
                 clientThread.start();
             }
-
         } catch (IOException e) {
             System.out.println("Server error: " + e.getMessage());
         }
     }
+
     //Handles client requests to save match results or retrieve match history
     private void handleClient(Socket socket) {
         try (
@@ -43,7 +42,6 @@ public class Server implements Runnable {
                 PrintWriter output = new PrintWriter(
                         clientSocket.getOutputStream(),
                         true)) {
-
             String command = input.readLine();
 
         //Saves a match result received from the client
