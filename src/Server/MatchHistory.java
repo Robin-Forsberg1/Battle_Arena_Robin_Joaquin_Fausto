@@ -17,10 +17,7 @@ public class MatchHistory {
     }
 
     public List<String> readHistory() throws IOException {
-        if (!Files.exists(historyFile)) {
-            return List.of();
-        }
-
+        if (!Files.exists(historyFile)) return List.of();
         return Files.readAllLines(historyFile);
     }
 }

@@ -8,7 +8,6 @@ import java.util.List;
 public class Server implements Runnable {
 
     private static final int PORT = 5000;
-
     private final MatchHistory matchHistory = new MatchHistory();
 
     @Override
@@ -51,30 +50,19 @@ public class Server implements Runnable {
             if ("SAVE".equals(command)) {
 
                 String result = input.readLine();
-
                 if (result != null) {
                     matchHistory.saveMatch(result);
                     output.println("OK");
-                } else {
-                    output.println("ERROR: Missing match result");
-                }
+                } else output.println("ERROR: Missing match result");
 
                 //sends the saved match history to the client
             } else if ("HISTORY".equals(command)) {
-
                 List<String> history = matchHistory.readHistory();
-
                 output.println(history.size());
-
-                for (String match : history) {
-                    output.println(match);
-                }
+                for (String match : history) {output.println(match);}
 
             //Responds to commands that the server does not recognize
-            } else {
-                output.println("ERROR: Unknown command");
-            }
-
+            } else output.println("ERROR: Unknown command");
         } catch (IOException e) {
             System.out.println("Client communication error: " + e.getMessage());
         }
