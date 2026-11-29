@@ -9,7 +9,7 @@ public abstract class Player implements Control {
     protected int getFightersHP() {return myFighter.getHp();}
     protected void printFightersHP () {
         System.out.println(getMyName() +"s " +
-                myFighter.getName()+ "ns HP: " + myFighter.getHp());
+                myFighter.getName()+ "ns HP: " + myFighter.getHp()+"\n");
     }
 
     protected Fighter getFighter() {return myFighter;}

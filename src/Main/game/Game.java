@@ -41,7 +41,6 @@ public class Game {
         System.out.println(TextList.FIGHT_STARTS+
                 players.get(0).getMyName() +TextList.PLAYERS_TURN);
         while (true) {
-            System.out.println();
             players.get(0).selectMove(players.get(1).getFighter());
             players.get(1).printFightersHP(); rounds +=0.5d;
             if (players.get(1).getFightersHP() == 0) break;
