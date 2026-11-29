@@ -38,7 +38,7 @@ public class Game {
         Random random = new Random();
         if (random.nextBoolean()) Collections.reverse(players);
 
-        System.out.println(TextList.FIGHT_STARTS+"\n"+
+        System.out.println(TextList.FIGHT_STARTS+
                 players.get(0).getMyName() +TextList.PLAYERS_TURN);
         while (true) {
             System.out.println();
@@ -51,7 +51,7 @@ public class Game {
 
         for (Player winner : players) {
             if (winner.getFightersHP() != 0){
-                System.out.println(winner.getMyName() + TextList.WON+"\n");
+                System.out.println(winner.getMyName() + TextList.WON);
                 collectInfo("re§",winner.getMyName());}
         }
         collectInfo("d@te", LocalDateTime.now().toLocalDate().toString());
