@@ -10,10 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameTest {
 
     Game game;
+    Random random;
 
     @BeforeEach
     void setUp() {
         game = new Game();
+        random = new Random();
     }
 
     //Using TDD
@@ -27,7 +29,6 @@ class GameTest {
     @Test
     void nameYourselfCanNotGivePlayerAnyIllegalNames() {
         String[] illegalNames = {" ", "\n", "Datorn"};
-        Random random = new Random();
         String illegalName = illegalNames[random.nextInt(0,illegalNames.length)];
         System.out.println("Fel namn: "+illegalName);
         assertThrows(Error.class, () ->
@@ -39,7 +40,6 @@ class GameTest {
     @Test
     void nameYourselfCanNotGivePlayerNamesThatContainsIllegalText() {
         String[] illegalTexts = {"re§","d@te"};
-        Random random = new Random();
         String nameWithIllegalText = "Fausto"+ illegalTexts[random.nextInt(0, illegalTexts.length)];
         System.out.println("Namn med olagligt text: "+ nameWithIllegalText);
         assertThrows(Error.class, () ->
