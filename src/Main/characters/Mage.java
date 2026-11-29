@@ -2,11 +2,7 @@ package Main.characters;
 
 public class Mage extends Fighter {
 
-    public Mage() {
-        FighterStats stats = FighterStats.MAGE;
-        super(stats.getRole(), stats.getMaxHP(), stats.getMinDamage(), stats.getMaxDamage(),
-                stats.getSpecialAction(), stats.getSpecialPoints());
-    }
+    public Mage() {super(FighterStats.MAGE);}
 
     @Override
     public String getRole() {return role;}

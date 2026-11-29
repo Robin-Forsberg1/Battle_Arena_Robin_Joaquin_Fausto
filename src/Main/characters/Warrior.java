@@ -2,11 +2,7 @@ package Main.characters;
 
 public class Warrior extends Fighter {
 
-    public Warrior() {
-        FighterStats stats = FighterStats.WARRIOR;
-        super(stats.getRole(), stats.getMaxHP(), stats.getMinDamage(), stats.getMaxDamage(),
-                stats.getSpecialAction(), stats.getSpecialPoints());
-    }
+    public Warrior() {super(FighterStats.WARRIOR);}
 
     @Override
     public String getRole() {return role;}

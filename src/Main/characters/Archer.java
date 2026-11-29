@@ -2,11 +2,7 @@ package Main.characters;
 
 public class Archer extends Fighter {
 
-    public Archer() {
-        FighterStats stats = FighterStats.ARCHER;
-        super(stats.getRole(), stats.getMaxHP(), stats.getMinDamage(), stats.getMaxDamage(),
-                stats.getSpecialAction(), stats.getSpecialPoints());
-    }
+    public Archer() {super(FighterStats.ARCHER);}
 
     @Override
     public String getRole() {return role;}

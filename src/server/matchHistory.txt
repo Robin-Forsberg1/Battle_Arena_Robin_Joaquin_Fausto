@@ -5,3 +5,17 @@ Datorns fighter: Bågskytte
 Antal rundor: 4
 Vinnare: erg
 
+~~~RESULTAT: 2026-11-29~~~
+Spelarens namn: rtsh
+Spelarens fighter: Bågskytte
+Datorns fighter: Bågskytte
+Antal rundor: 1
+Vinnare: Datorn
+
+~~~RESULTAT: 2026-11-29~~~
+Spelarens namn: 1
+Spelarens fighter: Bågskytte
+Datorns fighter: Bågskytte
+Antal rundor: 2
+Vinnare: 1
+
