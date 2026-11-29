@@ -8,9 +8,8 @@ public class Game {
     public List<Player> players = new ArrayList<>();
     String matchResult = TextList.MATCH_RESULT.toString();
 
-    private Void collectInfo(String firstTarget, String addInfo){
+    private void collectInfo(String firstTarget, String addInfo){
         matchResult = matchResult.replaceFirst(firstTarget, addInfo);
-        return null;
     }
 
     //Using TDD
