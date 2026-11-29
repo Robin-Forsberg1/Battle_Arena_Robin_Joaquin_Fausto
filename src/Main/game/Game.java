@@ -15,20 +15,21 @@ public class Game {
 
     //Using TDD
     public void nameYourself(String name) {
-        while (name == null || name.isBlank() || name.equals(TextList.CPU_NAME.toString())) {
+        while (name == null || name.isBlank() || name.contains("re§") ||
+                name.contains("d@te") || name.equals(TextList.CPU_NAME.toString())) {
             Scanner myName = new Scanner(System.in);
             System.out.print(TextList.INPUT_YOUR_NAME);
             name = myName.nextLine().trim();
         }
         players.add(new HumanPlayer(name));
         players.add(new ComputerPlayer(TextList.CPU_NAME.toString()));
-        collectInfo("res",name);
+        collectInfo("re§",name);
     }
 
     public void selectScreen(){
         System.out.println(TextList.CHOOSE_FIGHTER);
         for (Player player : players){ player.pickFighter();
-            collectInfo("res",player.getFighter().getName());}
+            collectInfo("re§",player.getFighter().getName());}
         System.out.println();
     }
 
@@ -47,14 +48,14 @@ public class Game {
             if (players.get(1).getFightersHP() == 0) break;
             Collections.reverse(players);
         }
-        collectInfo("res",Math.round(rounds)+"");
+        collectInfo("re§",Math.round(rounds)+"");
 
         for (Player winner : players) {
             if (winner.getFightersHP() != 0){
                 System.out.println(winner.getMyName() + TextList.WON+"\n");
-                collectInfo("res",winner.getMyName());}
+                collectInfo("re§",winner.getMyName());}
         }
-        collectInfo("date", LocalDateTime.now().toLocalDate().toString());
+        collectInfo("d@te", LocalDateTime.now().toLocalDate().toString());
         System.out.println(matchResult); //Match result
     }
 }
