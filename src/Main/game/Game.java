@@ -6,8 +6,8 @@ import java.util.*;
 
 public class Game {
 
-    public List<Player> players = new ArrayList<>();
-    private String matchResult = TextList.MATCH_RESULT.toString();
+    public List<Player> players;
+    private String matchResult;
     private Client client = new Client();
     private Scanner scan = new Scanner(System.in);
 
@@ -19,9 +19,12 @@ public class Game {
         boolean keepPlaying = true;
         System.out.println(TextList.GAME_TITLE);
         while (keepPlaying) {
+            players = new ArrayList<>();
+            matchResult = TextList.MATCH_RESULT.toString();
             System.out.print(TextList.MENU);
             switch (scan.nextLine()){
-                case "1": nameYourself(null); selectScreen(); battle(); break;
+                case "1":
+                nameYourself(null); chooseFighter(); battle(); break;
                 case "2": client.getMatchHistory(); break;
                 case "3": keepPlaying = false; break;
                 default: System.out.println(TextList.WRONG_INPUT); break;
@@ -41,7 +44,7 @@ public class Game {
         collectInfo("re§",name);
     }
 
-    private void selectScreen(){
+    private void chooseFighter(){
         System.out.println(TextList.CHOOSE_FIGHTER);
         for (Player player : players){ player.pickFighter();
             collectInfo("re§",player.getFighter().getRole());}
