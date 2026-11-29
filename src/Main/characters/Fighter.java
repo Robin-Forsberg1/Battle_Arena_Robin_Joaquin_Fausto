@@ -1,6 +1,5 @@
 package Main.characters;
 
-
 import java.util.Random;
 
 public abstract class Fighter implements Moves {

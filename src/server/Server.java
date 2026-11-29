@@ -1,4 +1,4 @@
-package Server;
+package server;
 
 import java.io.*;
 import java.net.*;
@@ -16,7 +16,7 @@ public class Server implements Runnable {
         // Starts the server and handles incoming client connections
         try (ServerSocket serverSocket = new ServerSocket(PORT)) {
 
-            System.out.println("Server started on port " + PORT);
+            System.out.println("Servern har börjat på port " + PORT);
 
             while (true) {
                 Socket clientSocket = serverSocket.accept();
@@ -25,7 +25,7 @@ public class Server implements Runnable {
                 clientThread.start();
             }
         } catch (IOException e) {
-            System.out.println("Server error: " + e.getMessage());
+            System.out.println("Serverfel: " + e.getMessage());
         }
     }
 
@@ -45,24 +45,25 @@ public class Server implements Runnable {
             String command = input.readLine();
 
         //Saves a match result received from the client
-            if ("SAVE".equals(command)) {
+            if ("SPARA".equals(command)) {
 
-                String result = input.readLine();
+                String result = input.readLine().replace("//","\n");
+
                 if (result != null) {
                     matchHistory.saveMatch(result);
                     output.println("OK");
-                } else output.println("ERROR: Missing match result");
+                } else output.println("FEL: Matchens resultat saknas");
 
                 //sends the saved match history to the client
-            } else if ("HISTORY".equals(command)) {
+            } else if ("HISTORIK".equals(command)) {
                 List<String> history = matchHistory.readHistory();
                 output.println(history.size());
                 for (String match : history) {output.println(match);}
 
             //Responds to commands that the server does not recognize
-            } else output.println("ERROR: Unknown command");
+            } else output.println("FEL: Okänd kommando");
         } catch (IOException e) {
-            System.out.println("Client communication error: " + e.getMessage());
+            System.out.println("Klientens kommunikationsfel: " + e.getMessage());
         }
     }
 }

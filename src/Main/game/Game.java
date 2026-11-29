@@ -1,38 +1,53 @@
 package Main.game;
 
+import server.Client;
 import java.time.LocalDateTime;
 import java.util.*;
 
 public class Game {
 
     public List<Player> players = new ArrayList<>();
-    String matchResult = TextList.MATCH_RESULT.toString();
+    private String matchResult = TextList.MATCH_RESULT.toString();
+    private Client client = new Client();
+    private Scanner scan = new Scanner(System.in);
 
     private void collectInfo(String firstTarget, String addInfo){
         matchResult = matchResult.replaceFirst(firstTarget, addInfo);
+    }
+
+    public void menu(){
+        boolean keepPlaying = true;
+        while (keepPlaying) {
+            System.out.print(TextList.MENU);
+            switch (scan.nextLine()){
+                case "1": nameYourself(null); selectScreen(); battle(); break;
+                case "2": client.getMatchHistory(); break;
+                case "3": keepPlaying = false; break;
+                default: System.out.println(TextList.WRONG_INPUT); break;
+            }
+        }
     }
 
     //Using TDD
     public void nameYourself(String name) {
         while (name == null || name.isBlank() || name.equals("Datorn") ||
                 name.contains("re§") || name.contains("d@te")) {
-            Scanner myName = new Scanner(System.in);
             System.out.print(TextList.INPUT_YOUR_NAME);
-            name = myName.nextLine().trim();
+            name = scan.nextLine().trim();
         }
         players.add(new HumanPlayer(name));
         players.add(new ComputerPlayer("Datorn"));
         collectInfo("re§",name);
     }
 
-    public void selectScreen(){
+    private void selectScreen(){
         System.out.println(TextList.CHOOSE_FIGHTER);
         for (Player player : players){ player.pickFighter();
             collectInfo("re§",player.getFighter().getName());}
         System.out.println();
     }
 
-    public void battle() {
+    private void battle() {
 
         double rounds = 0;
         Random random = new Random();
@@ -54,6 +69,6 @@ public class Game {
                 collectInfo("re§",winner.getMyName());}
         }
         collectInfo("d@te", LocalDateTime.now().toLocalDate().toString());
-        System.out.println(matchResult); //Match result
+        client.saveMatch(matchResult);
     }
 }

@@ -1,4 +1,4 @@
-package Server;
+package server;
 
 import java.io.IOException;
 import java.nio.file.*;
@@ -6,7 +6,7 @@ import java.util.List;
 
 public class MatchHistory {
 
-    private final Path historyFile = Path.of("matchHistory.txt");
+    private final Path historyFile = Path.of("src/Server/matchHistory.txt");
     public synchronized void saveMatch(String result) throws IOException {
         Files.writeString(
                 historyFile,

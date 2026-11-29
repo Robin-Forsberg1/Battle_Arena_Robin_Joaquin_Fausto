@@ -1,7 +1,7 @@
 package Main;
 
 import Main.game.Game;
-import Server.Server;
+import server.Server;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,8 +13,6 @@ public class Main {
 
         //Game
         Game game = new Game();
-        game.nameYourself(null);
-        game.selectScreen();
-        game.battle();
+        game.menu();
     }
 }

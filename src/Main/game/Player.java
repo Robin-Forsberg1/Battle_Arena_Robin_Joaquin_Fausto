@@ -1,4 +1,5 @@
 package Main.game;
+
 import Main.characters.*;
 
 public abstract class Player implements Control {

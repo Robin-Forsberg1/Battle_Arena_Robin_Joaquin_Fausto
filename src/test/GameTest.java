@@ -1,10 +1,9 @@
-package Test;
+package test;
 
 import Main.game.*;
 import org.junit.jupiter.api.*;
 import java.time.Duration;
 import java.util.Random;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameTest {

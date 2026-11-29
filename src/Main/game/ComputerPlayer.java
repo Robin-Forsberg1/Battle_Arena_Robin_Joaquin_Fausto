@@ -1,4 +1,5 @@
 package Main.game;
+
 import Main.characters.Fighter;
 import java.util.Random;
 

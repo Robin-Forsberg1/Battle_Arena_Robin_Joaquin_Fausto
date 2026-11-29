@@ -1,4 +1,4 @@
-package Server;
+package server;
 
 import java.io.*;
 import java.net.Socket;
@@ -19,36 +19,38 @@ public class Client {
                                 socket.getInputStream(),
                                 StandardCharsets.UTF_8));
                 PrintWriter output = new PrintWriter(socket.getOutputStream(), true)) {
-            output.println("SAVE");
-            output.println(result);
+            output.println("SPARA");
+            output.println(result.replace("\n","//"));
             String response = input.readLine();
-            if ("OK".equals(response)) System.out.println("Match successfully saved!");
-            else System.out.println("Could not save match: " + response);
+            if ("OK".equals(response))
+                System.out.println("Historiken lyckades spara matchens resultat:\n"+result);
+            else System.out.println("Kunde inte spara matchens resultat: " + response);
 
         } catch (IOException e) {
-            System.out.println("Could not connect to server: " + e.getMessage());
+            System.out.println("Kan inte ansluta till servern: " + e.getMessage());
         }
     }
-    public List<String> getMatchHistory() {
+    public void getMatchHistory() {
         List<String> history = new ArrayList<>();
         try (
                 Socket socket = new Socket(SERVER_ADDRESS, PORT);
                 BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
                 PrintWriter output = new PrintWriter(socket.getOutputStream(), true)) {
-            output.println("HISTORY");
+            output.println("HISTORIK");
+
             String countLine = input.readLine();
-
-            if (countLine == null) return history;
             int count = Integer.parseInt(countLine);
-
             for (int i = 0; i < count; i++) {
                 String match = input.readLine();
                 if (match != null) history.add(match);
             }
 
+            System.out.println("\n~~~MATCHHISTORIK~~~\n");
+            if (history.isEmpty()) System.out.println("Inga resultat...\n");
+            for (var print : history) {System.out.println(print);}
+
         } catch (IOException | NumberFormatException e) {
-            System.out.println("Could not retrieve match history: " + e.getMessage());
+            System.out.println("Kunde inte hämta matchhistoriken: " + e.getMessage());
         }
-        return history;
     }
 }
