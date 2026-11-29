@@ -6,7 +6,7 @@ import java.util.*;
 public class Game {
 
     public List<Player> players = new ArrayList<>();
-    String matchResult = TextList.RESULTS.toString();
+    String matchResult = TextList.MATCH_RESULT.toString();
 
     private Void collectInfo(String firstTarget, String result){
         matchResult = matchResult.replaceFirst(firstTarget,result);
