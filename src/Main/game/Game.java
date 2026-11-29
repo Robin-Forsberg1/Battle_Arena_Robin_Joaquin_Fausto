@@ -15,14 +15,14 @@ public class Game {
 
     //Using TDD
     public void nameYourself(String name) {
-        while (name == null || name.isBlank() || name.contains("re§") ||
-                name.contains("d@te") || name.equals(TextList.CPU_NAME.toString())) {
+        while (name == null || name.isBlank() || name.equals("Datorn") ||
+                name.contains("re§") || name.contains("d@te")) {
             Scanner myName = new Scanner(System.in);
             System.out.print(TextList.INPUT_YOUR_NAME);
             name = myName.nextLine().trim();
         }
         players.add(new HumanPlayer(name));
-        players.add(new ComputerPlayer(TextList.CPU_NAME.toString()));
+        players.add(new ComputerPlayer("Datorn"));
         collectInfo("re§",name);
     }
 

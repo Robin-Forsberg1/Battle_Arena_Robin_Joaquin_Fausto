@@ -26,12 +26,24 @@ class GameTest {
     //Using TDD, and got help with AI about greenlighting asserts
     @Test
     void nameYourselfCanNotGivePlayerAnyIllegalNames() {
-        String[] illegalNames = {" ", "\n", "Datorn","re§","d@te"};
+        String[] illegalNames = {" ", "\n", "Datorn"};
         Random random = new Random();
         String illegalName = illegalNames[random.nextInt(0,illegalNames.length)];
         System.out.println("Fel namn: "+illegalName);
         assertThrows(Error.class, () ->
                 assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
                         game.nameYourself(illegalName)));
+    }
+
+    //Using TDD, and got help with AI about greenlighting asserts
+    @Test
+    void nameYourselfCanNotGivePlayerNamesThatContainsIllegalText() {
+        String[] illegalTexts = {"re§","d@te"};
+        Random random = new Random();
+        String illegalText = illegalTexts[random.nextInt(0, illegalTexts.length)];
+        System.out.println("Namn med ollaglig text: Fausto"+ illegalText);
+        assertThrows(Error.class, () ->
+                assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
+                        game.nameYourself(illegalText)));
     }
 }

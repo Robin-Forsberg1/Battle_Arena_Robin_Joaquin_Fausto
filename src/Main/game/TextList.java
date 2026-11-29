@@ -1,8 +1,8 @@
 package Main.game;
 
 public enum TextList {
-    INPUT_YOUR_NAME("(OBS: Namn kan inte vara blanka/\"Datorn\"/\"re§\"/\"d@te\")\nVad är ditt namn?\nNamn: "),
-    CPU_NAME("Datorn"),
+    INPUT_YOUR_NAME("OBS: Namn kan inte vara blanka/\"Datorn\"\n" +
+            "eller innehålla: \"re§\", \"d@te\".\nVad är ditt namn?\nNamn: "),
     CHOOSE_FIGHTER("~~~~Välj en fighter~~~~"),
     FIGHT_STARTS("FIGHT BÖRJAS!"),
     PLAYERS_TURN(" börjar sin tur!"),
