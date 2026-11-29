@@ -1,4 +1,4 @@
-package Main.characters;
+package main.characters;
 
 public interface Moves {
     String getSpecialAction();

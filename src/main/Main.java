@@ -1,6 +1,6 @@
-package Main;
+package main;
 
-import Main.game.Game;
+import main.game.Game;
 import server.Server;
 
 public class Main {

@@ -1,4 +1,4 @@
-package Main.characters;
+package main.characters;
 
 public enum ErrorMessages {
     INVALID_STATS("Ogiltiga karaktärsvärden"),

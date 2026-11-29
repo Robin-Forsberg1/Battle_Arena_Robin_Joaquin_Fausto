@@ -1,4 +1,4 @@
-package Main.characters;
+package main.characters;
 
 public enum FighterStats {
     ARCHER("Bågskytte",90,8,18,"Extra Attack",2),

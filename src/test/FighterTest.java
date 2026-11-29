@@ -1,6 +1,6 @@
 package test;
 
-import Main.characters.*;
+import main.characters.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 

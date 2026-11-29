@@ -1,6 +1,6 @@
-package Main.game;
+package main.game;
 
-import Main.characters.Fighter;
+import main.characters.Fighter;
 import java.util.Scanner;
 
 public class HumanPlayer extends Player {

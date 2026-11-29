@@ -1,6 +1,6 @@
-package Main.game;
+package main.game;
 
-import Main.characters.*;
+import main.characters.*;
 
 public abstract class Player implements Control {
     private String myName;

@@ -1,4 +1,4 @@
-package Main.characters;
+package main.characters;
 
 public class Warrior extends Fighter {
 

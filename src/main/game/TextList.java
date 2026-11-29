@@ -1,4 +1,4 @@
-package Main.game;
+package main.game;
 
 public enum TextList {
     GAME_TITLE("~~~BATTLE ARENA~~~\n"),

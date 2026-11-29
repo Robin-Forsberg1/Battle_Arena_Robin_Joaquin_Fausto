@@ -1,6 +1,6 @@
 package test;
 
-import Main.game.*;
+import main.game.*;
 import org.junit.jupiter.api.*;
 import java.time.Duration;
 import java.util.Random;
@@ -21,7 +21,7 @@ class GameTest {
     @Test
     void nameYourselfGivesPlayerAName() {
         game.nameYourself("Fausto");
-        assertEquals("Fausto", game.players.get(0).getMyName());
+        assertEquals("Fausto", game.players.getFirst().getMyName());
     }
 
     //Using TDD, and got help with AI about greenlighting asserts

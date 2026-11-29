@@ -1,4 +1,4 @@
-package Main.game;
+package main.game;
 
 import server.Client;
 import java.time.LocalDateTime;
@@ -6,8 +6,8 @@ import java.util.*;
 
 public class Game {
 
-    public List<Player> players;
-    private String matchResult;
+    public List<Player> players = new ArrayList<>();
+    private String matchResult = "";
     private Client client = new Client();
     private Scanner scan = new Scanner(System.in);
 
@@ -19,16 +19,17 @@ public class Game {
         boolean keepPlaying = true;
         System.out.println(TextList.GAME_TITLE);
         while (keepPlaying) {
-            players = new ArrayList<>();
+            players.clear();
             matchResult = TextList.MATCH_RESULT.toString();
             System.out.print(TextList.MENU);
             switch (scan.nextLine()){
-                case "1":
-                nameYourself(null); chooseFighter(); battle(); break;
+                case "1": nameYourself(null);
+                chooseFighter(); battle(); break;
                 case "2": client.getMatchHistory(); break;
                 case "3": keepPlaying = false; break;
                 default: System.out.println(TextList.WRONG_INPUT); break;
             }
+
         }
     }
 

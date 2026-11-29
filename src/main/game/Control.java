@@ -1,6 +1,6 @@
-package Main.game;
+package main.game;
 
-import Main.characters.Fighter;
+import main.characters.Fighter;
 
 public interface Control {
     void selectMove(Fighter target);
