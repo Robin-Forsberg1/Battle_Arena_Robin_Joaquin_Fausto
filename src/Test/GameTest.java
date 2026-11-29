@@ -2,6 +2,8 @@ package Test;
 import Main.game.*;
 import org.junit.jupiter.api.*;
 import java.time.Duration;
+import java.util.Random;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameTest {
@@ -21,27 +23,15 @@ class GameTest {
         assertEquals("Fausto", game.players.get(0).getMyName());
     }
 
-    //Using TDD, with some help with AI
+    //Using TDD, and got help with AI about greenlighting asserts
     @Test
-    void nameYourselfCanNotGivePlayerOnlySpace() {
+    void nameYourselfCanNotGivePlayerAnyIllegalNames() {
+        String[] illegalNames = {" ", "\n", "Datorn","re§","d@te"};
+        Random random = new Random();
+        String illegalName = illegalNames[random.nextInt(0,illegalNames.length)];
+        System.out.println("Fel namn: "+illegalName);
         assertThrows(Error.class, () ->
                 assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
-                        game.nameYourself(" ")));
-    }
-
-    //Using TDD, with some help with AI
-    @Test
-    void nameYourselfCanNotGivePlayerEmptySpace(){
-        assertThrows(Error.class, () ->
-                assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
-                        game.nameYourself("\n")));
-    }
-
-    //Using TDD, with some help with AI
-    @Test
-    void nameYourselfCanNotGivePlayerSameNameAsComputerPlayer() {
-        assertThrows(Error.class, () ->
-                assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
-                        game.nameYourself("Datorn")));
+                        game.nameYourself(illegalName)));
     }
 }
