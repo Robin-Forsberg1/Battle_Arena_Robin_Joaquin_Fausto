@@ -1,6 +1,7 @@
 package Main.game;
 
 public enum TextList {
+    GAME_TITLE("~~~BATTLE ARENA~~~\n"),
     MENU("Spela: 1\nMatchhistorik: 2\nAvsluta: 3\nVälj: "),
     INPUT_YOUR_NAME("\nOBS: Namn kan inte vara blanka/\"Datorn\"\n" +
             "eller innehålla: \"re§\", \"d@te\".\nVad är ditt namn?\nNamn: "),

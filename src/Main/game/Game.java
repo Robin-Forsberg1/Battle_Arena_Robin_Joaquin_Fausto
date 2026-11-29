@@ -17,6 +17,7 @@ public class Game {
 
     public void menu(){
         boolean keepPlaying = true;
+        System.out.println(TextList.GAME_TITLE);
         while (keepPlaying) {
             System.out.print(TextList.MENU);
             switch (scan.nextLine()){
