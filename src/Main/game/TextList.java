@@ -10,7 +10,10 @@ public enum TextList {
     HUMAN_SELECT_MOVE("1: Attack | 2: PUT\nVälj nummer: "),
     UNKNOWN_MOVE("Okänd move...\n"),
     HUMAN_PICK_FIGHTER("1: Bågskytte | 2: Magiker | 3: Krigare\nVälj nummer: "),
-    UNKNOWN_FIGHTER("Okänd fighter...\n");
+    UNKNOWN_FIGHTER("Okänd fighter...\n"),
+        RESULTS("~~~MATCH RESULTAT: date~~~\nSpelare: res\nSpelarens fighter: res \n" +
+            "Datorns fighter: res \nAntal rundor: res \nVinnare: res \n");
+
 
     private final String sweText;
     TextList(String sweText) {this.sweText = sweText;}
@@ -18,6 +21,6 @@ public enum TextList {
     @Override
     public String toString() {return sweText;}
 
-    public String putInBetween(String text) {
-        return sweText.replaceAll("PUT", text);}
+    public String putInBetween(String regex,String text) {
+        return sweText.replaceAll(regex, text);}
 }

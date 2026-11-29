@@ -1,10 +1,17 @@
 package Main.game;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 public class Game {
 
     public List<Player> players = new ArrayList<>();
+    String matchResult = TextList.RESULTS.toString();
+
+    private Void collectInfo(String firstTarget, String result){
+        matchResult = matchResult.replaceFirst(firstTarget,result);
+        return null;
+    }
 
     //Using TDD
     public void nameYourself(String name) {
@@ -15,32 +22,39 @@ public class Game {
         }
         players.add(new HumanPlayer(name));
         players.add(new ComputerPlayer(TextList.CPU_NAME.toString()));
+        collectInfo("res",name);
     }
 
     public void selectScreen(){
         System.out.println(TextList.CHOOSE_FIGHTER);
-        for (Player player : players){player.pickFighter();}
+        for (Player player : players){ player.pickFighter();
+            collectInfo("res",player.getFighter().getName());}
         System.out.println();
     }
 
     public void battle() {
 
+        double rounds = 0;
         Random random = new Random();
         if (random.nextBoolean()) Collections.reverse(players);
 
-        System.out.println(TextList.FIGHT_STARTS);
-        System.out.println(players.get(0).getMyName() +TextList.PLAYERS_TURN);
+        System.out.println(TextList.FIGHT_STARTS+"\n"+
+                players.get(0).getMyName() +TextList.PLAYERS_TURN);
         while (true) {
             System.out.println();
             players.get(0).selectMove(players.get(1).getFighter());
-            players.get(1).printFightersHP();
-            if(players.get(1).getFightersHP() == 0) break;
+            players.get(1).printFightersHP(); rounds +=0.5d;
+            if (players.get(1).getFightersHP() == 0) break;
             Collections.reverse(players);
         }
+        collectInfo("res",Math.round(rounds)+"");
 
         for (Player winner : players) {
-            if (winner.getFightersHP() != 0)
-                System.out.println(winner.getMyName() + TextList.WON);
+            if (winner.getFightersHP() != 0){
+                System.out.println(winner.getMyName() + TextList.WON+"\n");
+                collectInfo("res",winner.getMyName());}
         }
+        collectInfo("date", LocalDateTime.now().toLocalDate().toString());
+        System.out.println(matchResult); //Match result
     }
 }
