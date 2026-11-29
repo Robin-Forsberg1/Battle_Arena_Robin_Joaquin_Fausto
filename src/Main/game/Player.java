@@ -10,7 +10,7 @@ public abstract class Player implements Control {
     protected int getFightersHP() {return myFighter.getHp();}
     protected void printFightersHP () {
         System.out.println(getMyName() +"s " +
-                myFighter.getName()+ "ns HP: " + myFighter.getHp()+"\n");
+                myFighter.getRole()+ "ns HP: " + myFighter.getHp()+"\n");
     }
 
     protected Fighter getFighter() {return myFighter;}
@@ -21,8 +21,8 @@ public abstract class Player implements Control {
         switch (choice){
             case "1":
                 int damage = myFighter.attack(target);
-                System.out.println(getMyName() +"s " +myFighter.getName()+
-                        " gör " + damage + " skada på motståndarens "+ target.getName());
+                System.out.println(getMyName() +"s " +myFighter.getRole()+
+                        " gör " + damage + " skada på motståndarens "+ target.getRole());
                 break;
             case "2":
                 System.out.println(getMyName() + myFighter.specialAbility(target));

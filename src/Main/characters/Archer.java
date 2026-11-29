@@ -4,26 +4,22 @@ public class Archer extends Fighter {
 
     public Archer() {
         FighterStats stats = FighterStats.ARCHER;
-        super(stats.getHP(), stats.getMinDamage(),
-                stats.getMaxDamage(), stats.getSpecialPoints());
+        super(stats.getRole(), stats.getMaxHP(), stats.getMinDamage(), stats.getMaxDamage(),
+                stats.getSpecialAction(), stats.getSpecialPoints());
     }
 
     @Override
-    public String getName() {
-        return "Bågskytte";
-    }
+    public String getRole() {return role;}
 
     @Override
-    public String getSpecialAction() {
-        return "Extra Attack";
-    }
+    public String getSpecialAction() {return specialAction;}
 
     @Override
     public String specialAbility(Fighter target) {
         int totalDamage = 0;
         for (int i = 0; i < specialPoints; i++) {
             totalDamage += attack(target);}
-        return "s "+ getName()+" attackerar "+ specialPoints +" gånger och gör totalt " +
-                totalDamage + " skada på motståndarens "+target.getName();
+        return "s "+ getRole()+" attackerar "+ specialPoints +" gånger och gör totalt " +
+                totalDamage + " skada på motståndarens "+target.getRole();
     }
 }

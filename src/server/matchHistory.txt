@@ -1,0 +1,7 @@
+~~~RESULTAT: 2026-11-29~~~
+Spelarens namn: erg
+Spelarens fighter: Bågskytte
+Datorns fighter: Bågskytte
+Antal rundor: 4
+Vinnare: erg
+

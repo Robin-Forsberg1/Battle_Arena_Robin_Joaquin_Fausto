@@ -44,7 +44,7 @@ public class Game {
     private void selectScreen(){
         System.out.println(TextList.CHOOSE_FIGHTER);
         for (Player player : players){ player.pickFighter();
-            collectInfo("re§",player.getFighter().getName());}
+            collectInfo("re§",player.getFighter().getRole());}
         System.out.println();
     }
 

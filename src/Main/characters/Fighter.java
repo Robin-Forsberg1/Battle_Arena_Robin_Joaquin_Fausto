@@ -4,17 +4,20 @@ import java.util.Random;
 
 public abstract class Fighter implements Moves {
     protected final int maxHp,minDamage, maxDamage,specialPoints;
+    protected String role, specialAction;
     protected int hp;
     private boolean defending = false;
     private final Random random = new Random();
 
-    public Fighter(int maxHp, int minDamage, int maxDamage, int specialPoints) {
+    public Fighter(String role, int maxHp, int minDamage, int maxDamage,String specialAction, int specialPoints) {
         if (maxHp <= 0 || minDamage <= 0 || maxDamage < minDamage)
-            throw new IllegalArgumentException(TextList.INVALID_STATS.toString());
+            throw new IllegalArgumentException(ErrorMessages.INVALID_STATS.toString());
+        this.role = role;
         this.maxHp = maxHp;
         this.hp = maxHp;
         this.minDamage = minDamage;
         this.maxDamage = maxDamage;
+        this.specialAction = specialAction;
         this.specialPoints = specialPoints;
     }
 
@@ -26,7 +29,7 @@ public abstract class Fighter implements Moves {
     }
 
     public int takeDamage(int damage) {
-        if (damage < 0) throw new IllegalArgumentException(TextList.NO_NEGATIVE_DAMAGE.toString());
+        if (damage < 0) throw new IllegalArgumentException(ErrorMessages.NO_NEGATIVE_DAMAGE.toString());
         if (defending) damage = Math.round((damage + 1) / specialPoints);
         int oldHp = hp;
         hp = Math.max(0, hp -damage);
@@ -36,5 +39,5 @@ public abstract class Fighter implements Moves {
     public int getHp(){return hp;}
     protected void defend() {defending = true;}
     public int getMaxHp() {return maxHp;}
-    public abstract String getName();
+    public abstract String getRole();
 }
