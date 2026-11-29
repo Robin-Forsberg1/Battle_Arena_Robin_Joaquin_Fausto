@@ -11,8 +11,8 @@ public enum TextList {
     UNKNOWN_MOVE("Okänd move...\n"),
     HUMAN_PICK_FIGHTER("1: Bågskytte | 2: Magiker | 3: Krigare\nVälj nummer: "),
     UNKNOWN_FIGHTER("Okänd fighter...\n"),
-    MATCH_RESULT("~~~MATCH RESULTAT: date~~~\nSpelare: res\nSpelarens fighter: res \n" +
-            "Datorns fighter: res \nAntal rundor: res \nVinnare: res\n");
+    MATCH_RESULT("~~~MATCH RESULTAT: date~~~\nSpelare: res\nSpelarens fighter: res\n" +
+            "Datorns fighter: res\nAntal rundor: res\nVinnare: res\n");
 
 
     private final String sweText;
