@@ -11,14 +11,4 @@ public enum TextList {
 
     @Override
     public String toString() {return sweText;}
-
-    public String putInBetween(String text) {
-        return sweText.replaceAll("PUT", text);}
-
-    public String withDamage(int originalDamage, int reducedDamage) {
-        return String.format(sweText, originalDamage, reducedDamage);
-    }
-
-
-
 }
