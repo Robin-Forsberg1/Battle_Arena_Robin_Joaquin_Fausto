@@ -1,4 +1,5 @@
 package Test;
+
 import Main.game.*;
 import org.junit.jupiter.api.*;
 import java.time.Duration;
@@ -9,7 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class GameTest {
 
     Game game;
-    HumanPlayer human;
 
     @BeforeEach
     void setUp() {
