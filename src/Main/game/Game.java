@@ -8,8 +8,8 @@ public class Game {
     public List<Player> players = new ArrayList<>();
     String matchResult = TextList.MATCH_RESULT.toString();
 
-    private Void collectInfo(String firstTarget, String result){
-        matchResult = matchResult.replaceFirst(firstTarget,result);
+    private Void collectInfo(String firstTarget, String addInfo){
+        matchResult = matchResult.replaceFirst(firstTarget, addInfo);
         return null;
     }
 
