@@ -12,7 +12,7 @@ public class HumanPlayer extends Player {
     public void selectMove(Fighter target) {
         while (true) {
             System.out.print(TextList.HUMAN_SELECT_MOVE.putInBetween("PUT",
-                    getFighter().getSpecialAction().toString()));
+                    getFighter().getSpecialAction()));
             if(useMove(scan.nextLine(), target)) break;
             else System.out.println(TextList.WRONG_INPUT);
         }

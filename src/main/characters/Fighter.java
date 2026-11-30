@@ -25,14 +25,13 @@ public abstract class Fighter implements Moves {
     public int attack(Fighter target) {
         defending = false;
         int damage = random.nextInt(minDamage, maxDamage + 1);
-        int actualDamage = target.takeDamage(damage);
-        return actualDamage;
+        return target.takeDamage(damage);
     }
 
     public int takeDamage(int damage) {
         if (damage < 0)
             throw new IllegalArgumentException(ErrorMessages.NO_NEGATIVE_DAMAGE.toString());
-        if (defending) damage = Math.round((damage + 1) / specialPoints);
+        if (defending) damage = Math.round((damage + 1f) / specialPoints);
         int oldHp = hp;
         hp = Math.max(0, hp -damage);
         return oldHp - hp;

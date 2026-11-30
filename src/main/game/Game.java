@@ -29,7 +29,6 @@ public class Game {
                 case "3": keepPlaying = false; break;
                 default: System.out.println(TextList.WRONG_INPUT); break;
             }
-
         }
     }
 
