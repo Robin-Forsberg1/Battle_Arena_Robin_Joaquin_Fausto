@@ -12,7 +12,6 @@ public enum TextList {
     HUMAN_SELECT_MOVE("1: Attack | 2: PUT\nVälj nummer: "),
     HUMAN_PICK_FIGHTER("1: Bågskytte | 2: Magiker | 3: Krigare\nVälj nummer: "),
     WON(" är vinnaren!\n"),
-    DATE_TIME("yyyy-MM-dd | HH:mm"),
     MATCH_RESULT("~~~RESULTAT d@te~~~\nSpelarens namn: re§\n" +
             "Spelarens fighter: re§\nDatorns fighter: re§\nAntal rundor: re§\nVinnare: re§\n");
 
