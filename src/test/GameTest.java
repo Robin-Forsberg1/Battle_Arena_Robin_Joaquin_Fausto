@@ -29,7 +29,7 @@ class GameTest {
     void nameYourselfCanNotGivePlayerAnyIllegalNames() {
         String[] illegalNames = {" ", "\n", "Datorn"};
         String illegalName = illegalNames[random.nextInt(0,illegalNames.length)];
-        System.out.println("Fel namn: "+illegalName);
+        System.out.println("\n\nAnger fel namn: "+illegalName);
         assertThrows(Error.class, () ->
                 assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
                         game.nameYourself(illegalName)));
@@ -40,7 +40,7 @@ class GameTest {
     void nameYourselfCanNotGivePlayerNamesThatContainsIllegalText() {
         String[] illegalTexts = {"re§","d@te"};
         String nameWithIllegalText = "Fausto"+ illegalTexts[random.nextInt(0, illegalTexts.length)];
-        System.out.println("Namn med olagligt text: "+ nameWithIllegalText);
+        System.out.println("\n\nAnger namn med olagligt text: "+ nameWithIllegalText);
         assertThrows(Error.class, () ->
                 assertTimeoutPreemptively(Duration.ofSeconds(1), () ->
                         game.nameYourself(nameWithIllegalText)));
