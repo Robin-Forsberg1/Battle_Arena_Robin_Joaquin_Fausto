@@ -2,6 +2,7 @@ package main.game;
 
 import server.Client;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Game {
@@ -72,7 +73,8 @@ public class Game {
                 System.out.println(winner.getMyName() + TextList.WON);
                 collectInfo("re§",winner.getMyName());}
         }
-        collectInfo("d@te", LocalDateTime.now().toLocalDate().toString());
+        var dateTimePattern = DateTimeFormatter.ofPattern("yyyy-MM-dd | HH:mm");
+        collectInfo("d@te", LocalDateTime.now().format(dateTimePattern));
         client.saveMatch(matchResult);
     }
 }
