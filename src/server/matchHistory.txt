@@ -1,42 +1,21 @@
-~~~RESULTAT: 2026-11-29~~~
-Spelarens namn: robin
-Spelarens fighter: Bågskytte
-Datorns fighter: Magiker
-Antal rundor: 12
-Vinnare: robin
-
-~~~RESULTAT: 2026-11-29~~~
-Spelarens namn: robin
-Spelarens fighter: Bågskytte
-Datorns fighter: Magiker
-Antal rundor: 12
-Vinnare: robin
-
-~~~RESULTAT: 2026-11-29~~~
-Spelarens namn: robin
-Spelarens fighter: Bågskytte
-Datorns fighter: Magiker
-Antal rundor: 12
-Vinnare: robin
-
 ~~~RESULTAT 2026-12-01 | 22:34~~~
 Spelarens namn: Fausto
 Spelarens fighter: Bågskytte
-Datorns fighter: Krigare
-Antal rundor: 7
+Datorns fighter: Magiker
+Antal rundor: 5
 Vinnare: Fausto
 
-~~~RESULTAT: 2026-11-30~~~
+~~~RESULTAT 2026-12-01 | 22:35~~~
 Spelarens namn: Robin
 Spelarens fighter: Magiker
-Datorns fighter: Magiker
-Antal rundor: 24
+Datorns fighter: Bågskytte
+Antal rundor: 5
 Vinnare: Datorn
 
-~~~RESULTAT: 2026-11-30~~~
+~~~RESULTAT 2026-12-01 | 22:36~~~
 Spelarens namn: Joaquin
 Spelarens fighter: Krigare
-Datorns fighter: Magiker
-Antal rundor: 19
-Vinnare: Joaquin
+Datorns fighter: Bågskytte
+Antal rundor: 9
+Vinnare: Datorn
 
