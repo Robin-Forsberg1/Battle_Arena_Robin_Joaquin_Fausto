@@ -52,13 +52,13 @@ class FighterTest {
     }
 
     @Test
-    void warriorDefendsAndReducesDamage() {
-        warrior.specialAbility(null);
+    void warriorDefendsAndRoundsDamageUp() {
+        warrior.specialAbility(warrior);
 
         int damage = warrior.takeDamage(10);
 
-        assertEquals(5, damage);
-        assertEquals(105, warrior.getHp());
+        assertEquals(6, damage);
+        assertEquals(104, warrior.getHp());
     }
 
     @Test
