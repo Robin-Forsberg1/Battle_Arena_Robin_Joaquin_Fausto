@@ -7,7 +7,7 @@ public enum TextList {
             "eller innehålla: \"re§\", \"d@te\".\nVad är ditt namn?\nNamn: "),
     WRONG_INPUT("Fel input...\n"),
     CHOOSE_FIGHTER("\n~~~~Välj en fighter~~~~"),
-    FIGHT_STARTS("FIGHT BÖRJAS!\n"),
+    FIGHT_STARTS("\nFIGHT BÖRJAS!\n"),
     PLAYERS_TURN(" börjar sin tur!\n"),
     HUMAN_SELECT_MOVE("1: Attack | 2: PUT\nVälj nummer: "),
     HUMAN_PICK_FIGHTER("1: Bågskytte | 2: Magiker | 3: Krigare\nVälj nummer: "),

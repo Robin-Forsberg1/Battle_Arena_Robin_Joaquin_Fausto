@@ -20,15 +20,13 @@ public class Game {
         boolean keepPlaying = true;
         System.out.println(TextList.GAME_TITLE);
         while (keepPlaying) {
-            players.clear();
-            matchResult = TextList.MATCH_RESULT.toString();
+            players.clear(); matchResult = TextList.MATCH_RESULT.toString();
             System.out.print(TextList.MENU);
-            switch (scan.nextLine()){
-                case "1": nameYourself(null);
-                chooseFighter(); battle(); break;
-                case "2": client.getMatchHistory(); break;
-                case "3": keepPlaying = false; break;
-                default: System.out.println(TextList.WRONG_INPUT); break;
+            switch (scan.nextLine()) {
+                case "1" -> {nameYourself(null); chooseFighter(); battle();}
+                case "2" -> client.getMatchHistory();
+                case "3" -> keepPlaying = false;
+                default -> System.out.println(TextList.WRONG_INPUT);
             }
         }
     }
@@ -49,30 +47,25 @@ public class Game {
         System.out.println(TextList.CHOOSE_FIGHTER);
         for (Player player : players){ player.pickFighter();
             collectInfo("re§",player.getFighter().getRole());}
-        System.out.println();
     }
 
     private void battle() {
 
-        double rounds = 0;
-        Random random = new Random();
-        if (random.nextBoolean()) Collections.reverse(players);
+        double rounds = 0; Random shuffle = new Random();
+        if (shuffle.nextBoolean()) Collections.reverse(players);
 
         System.out.println(TextList.FIGHT_STARTS+
-                players.get(0).getMyName() +TextList.PLAYERS_TURN);
+                players.getFirst().getMyName()+TextList.PLAYERS_TURN);
         while (true) {
-            players.get(0).selectMove(players.get(1).getFighter());
-            players.get(1).printFightersHP(); rounds +=0.5d;
-            if (players.get(1).getFightersHP() == 0) break;
+            players.getFirst().selectMove(players.getLast().getFighter());
+            players.getLast().printFightersHP(); rounds +=0.5d;
+            if (players.getLast().getFightersHP() == 0) break;
             Collections.reverse(players);
         }
         collectInfo("re§",Math.round(rounds)+"");
+        System.out.println(players.getFirst().getMyName() + TextList.WON);
+        collectInfo("re§",players.getFirst().getMyName());
 
-        for (Player winner : players) {
-            if (winner.getFightersHP() != 0){
-                System.out.println(winner.getMyName() + TextList.WON);
-                collectInfo("re§",winner.getMyName());}
-        }
         var dateTimePattern = DateTimeFormatter.ofPattern("yyyy-MM-dd | HH:mm");
         collectInfo("d@te", LocalDateTime.now().format(dateTimePattern));
         client.saveMatch(matchResult);
